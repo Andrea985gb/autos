@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Base de Datos: Autos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f2f5;
+        }
+        header {
+            background-color: #ff4500; /* Color naranja/rojo distintivo */
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #1a73e8; /* Azul */
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 8px;
+            margin-top: 35px;
+        }
+        h3 {
+            color: #008080; /* Teal */
+            margin-top: 20px;
+        }
+        .section-box {
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        pre {
+            background-color: #e8e8e8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .sql-query {
+            font-weight: bold;
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+        ul li::before {
+            content: "•";
+            color: #ff4500;
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚗 Documentación de Base de Datos: Autos</h1>
+        <p>Instrucciones y Consultas SQL para la gestión de vehículos</p>
+    </header>
+
+    <div class="container">
+        <h2>🛠️ Requerimientos Iniciales y Modificaciones</h2>
+        <p>A partir de una base de datos de Autos ya creada (asumiendo tablas `Autos`, `Colores`, `Tipos`), se deben realizar las siguientes acciones:</p>
+        
+        <div class="section-box">
+            <h3>Población de Datos:</h3>
+            <ul>
+                <li>Ingresar **7 colores**.</li>
+                <li>Ingresar **4 tipos** de vehículos.</li>
+                <li>Ingresar **10 autos**.</li>
+            </ul>
+            <h3>Modificación de Estructura:</h3>
+            <ul>
+                <li>Agregar a la tabla **Auto** el campo **`modelo`**.</li>
+                <li>Llenar la nueva columna **`modelo`** con datos.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📊 Diseño de Tablas (Asumido)</h2>
+        <p>Se asume la siguiente estructura relacional simple para realizar las consultas:</p>
+        
+        <div class="section-box">
+            <h3>Tabla: Colores</h3>
+            <ul><li>`IdColor` (PK), `nombre`</li></ul>
+            <h3>Tabla: Tipos</h3>
+            <ul><li>`IdTipo` (PK), `nombre`</li></ul>
+            <h3>Tabla: Autos</h3>
+            <ul>
+                <li>`IdAuto` (PK), `placa`, `marca`, `estilo`, `descripcion`</li>
+                <li>`modelo` (Campo agregado posteriormente)</li>
+                <li>`IdColor` (FK a Colores)</li>
+                <li>`IdTipo` (FK a Tipos)</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🔍 Consultas SQL Solicitadas</h2>
+        <p>A continuación, se presentan las consultas **SELECT** que responden a los requerimientos, utilizando las uniones (`JOIN`) necesarias:</p>
+
+        <div class="section-box">
+            <h3>1. Ver la marca del auto con placa y color</h3>
+            <pre><span class="sql-query">SELECT</span> A.marca, A.placa, C.nombre AS color
+<span class="sql-query">FROM</span> Autos A
+<span class="sql-query">JOIN</span> Colores C <span class="sql-query">ON</span> A.IdColor = C.IdColor;</pre>
+
+            <h3>2. Ver la marca del auto el estilo y su tipo</h3>
+            <pre><span class="sql-query">SELECT</span> A.marca, A.estilo, T.nombre AS tipo
+<span class="sql-query">FROM</span> Autos A
+<span class="sql-query">JOIN</span> Tipos T <span class="sql-query">ON</span> A.IdTipo = T.IdTipo;</pre>
+
+            <h3>3. Ver la marca, el modelo y color</h3>
+            <pre><span class="sql-query">SELECT</span> A.marca, A.modelo, C.nombre AS color
+<span class="sql-query">FROM</span> Autos A
+<span class="sql-query">JOIN</span> Colores C <span class="sql-query">ON</span> A.IdColor = C.IdColor;</pre>
+
+            <h3>4. Ver la marca, descripción, color y tipo</h3>
+            <pre><span class="sql-query">SELECT</span> A.marca, A.descripcion, C.nombre AS color, T.nombre AS tipo
+<span class="sql-query">FROM</span> Autos A
+<span class="sql-query">JOIN</span> Colores C <span class="sql-query">ON</span> A.IdColor = C.IdColor
+<span class="sql-query">JOIN</span> Tipos T <span class="sql-query">ON</span> A.IdTipo = T.IdTipo;</pre>
+        </div>
+
+        <hr>
+
+        <h2>📝 Código SQL Adicional (Estructura y Modificación)</h2>
+        <p>Sentencias SQL para la modificación de la tabla `Autos`:</p>
+        <div class="section-box">
+            <h3>Agregar la columna 'modelo' (Requerimiento)</h3>
+            <pre><span class="sql-query">ALTER TABLE</span> Autos
+<span class="sql-query">ADD COLUMN</span> modelo VARCHAR(50);</pre>
+
+            <h3>Llenar la columna 'modelo' (Ejemplo)</h3>
+            <pre><span class="sql-query">UPDATE</span> Autos
+<span class="sql-query">SET</span> modelo = 'Corolla'
+<span class="sql-query">WHERE</span> IdAuto = 1;
+
+<span class="sql-query">UPDATE</span> Autos
+<span class="sql-query">SET</span> modelo = 'Civic'
+<span class="sql-query">WHERE</span> IdAuto = 2;
+-- Repetir para los 10 autos --</pre>
+        </div>
+    </div>
+</body>
+</html>
